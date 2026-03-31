@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خاص بيكي 💖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+
+        body {
+            margin: 0;
+            font-family: 'Tajawal', sans-serif;
+            background: #fdf2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* شاشة تسجيل الدخول */
+        #login-screen {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        input {
+            padding: 12px;
+            border: 2px solid #ff4d6d;
+            border-radius: 10px;
+            outline: none;
+            width: 200px;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover { background: #ff758f; }
+
+        /* محتوى الموقع (مخفي في البداية) */
+        #main-content {
+            display: none;
+            width: 100%;
+            max-width: 600px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header-msg { color: #ff4d6d; font-size: 2rem; margin-bottom: 20px; }
+
+        .photo-frame {
+            width: 100%;
+            border-radius: 15px;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .reasons-box {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: right;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .reason-item {
+            border-bottom: 1px dashed #ffccd5;
+            padding: 10px 0;
+            color: #555;
+        }
+
+        .heart { color: #ff4d6d; }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <h2 style="color: #ff4d6d;">🔒 صفحة سرية خاصه بيكي</h2>
+        <h4>اكتبي كلمه السر يا حبيبتي Alyaa.</h4>
+        <input type="password" id="passwordInput" placeholder="أدخل كلمة السر">
+        <br>
+        <button onclick="checkPassword()">فتح المفاجأة ✨</button>
+        <p id="error" style="color: red; display: none; margin-top: 10px;">الباسورد غلط يا قمر! 🤫</p>
+    </div>
+
+    <div id="main-content">
+        <h1 class="header-msg">Ilove you 😍 ❤️</h1>
+        
+        <img src="https://via.placeholder.com/500x350" alt="ذكرى جميلة" class="photo-frame">
+        
+        <p style="font-size: 1.2rem; color: #444;">Ilove you      ..</p>
+
+        <div class="reasons-box">
+            <h3 style="color: #ff4d6d; text-align: center;">ليه إنتِ مميزة؟ ✨</h3>
+            <div class="reason-item"><span class="heart">❤</span> لأن ضحكتك بتنور يومي.</div>
+            <div class="reason-item"><span class="heart">❤</span> لأن وجودك بيخلي كل حاجة أحلى.</div>
+        </div>
+
+        <button onclick="alert('بحبك جداً! ❤️')" style="margin-top: 30px;">رسالة أخيرة 💌</button>
+    </div>
+
+    <script>
+        function checkPassword() {
+            const pass = document.getElementById('passwordInput').value;
+            // الباسورد هنا هو 123
+            if (pass === "345") {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                // رسالة المفاجأة عند الدخول
+                setTimeout(() => {
+                    alert("فتحتي الصفحه السريه مبروك دخلتي قلبي  ! 😍✨");
+                }, 500);
+            } else {
+                document.getElementById('error').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
